@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Informasi Pertanahan Kalurahan Banjarharjo</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('22.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .register-form {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    button {
+      background-color: #0077b6;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #005f99;
+    }
+
+    .form-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .form-link a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    .form-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== NAVBAR STYLING ========== */
+    .topnav {
+      background-color: #00a2ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+    }
+
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+
+    .topnav ul li {
+      position: relative;
+    }
+
+    .topnav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 6px 10px;
+    }
+
+    .topnav a:hover {
+      text-decoration: underline;
+    }
+
+    .topnav ul li .dropdown {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background-color: #00a2ff;
+      padding: 10px;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .topnav ul li:hover .dropdown {
+      display: block;
+    }
+
+    .topnav ul li .dropdown a {
+      display: block;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+
+    .topnav ul li a.active {
+      background-color: #0077b6;
+      border-radius: 4px;
+    }
+/* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+/* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none; /* Sembunyikan menu dropdown secara default */
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block; /* Tampilkan dropdown saat hover */
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block;
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+
+  </style>
+</head>
+<body>
+>
+<!-- NAVBAR -->
+  <div class="topnav">
+    <div class="brand">Kalurahan Banjarharjo</div>
+    <ul>
+      <li><a href="index3.html">Beranda</a></li>
+      <li>
+          <!-- Profil -->
+    <li>
+        <a href="#"Class=Profil.html>Profil ▾</a>
+    <ul class="dropdown">
+        <a href="Profil SIP.html">Tentang SIP</a>
+        <a href="Sumber Data Peta.html">Sumber Data Peta</a>
+       </ul>
+      </li>
+      <li><a href="Kontak Kami.html">Kontak Kami</a></li>
+
+      <!-- Layanan Peta 2D -->
+    <li>
+      <a href="Layanan Peta 2D.html">Layanan Peta 2D ▾</a>
+      <div class="dropdown">
+          <a href="Peta Admin/index.html">Peta Administrasi</a>
+          <a href="Peta GUPT/indexpetaGUPT.html">Peta GUPT</a>
+          <a href="Peta Pertanian/index.html">Peta Produksi Pertanian</a>
+          <a href="Peta Pemanfaatan/index.html">Peta Pemanfaatan</a> 
+        </div>
+    <!-- Layanan Peta 3D -->
+     <li>
+         <a href="#"Class="Layanan Peta 3D">Layanan Peta 3D ▾</a>
+      <div class="dropdown">
+         <a href="Peta 3D/index.html">Peta Pemanfaatan</a>
+         <a href="Peta 3D/Pertanian 3D/index.html">Peta Produksi Pertanian</a></li>
+
+       <!-- Login-->
+          <li><a href="Login.html" class="active">Login</a></li>
+         <li>
+        </div>
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+
+ <!-- HEADER -->
+  <div class="header">
+    <h1>Login</h1>
+  </div>
+
+  <!-- Halaman Registrasi -->
+  <div class="login-container">
+    <div class="register-form">
+      <h2>Daftarkan Akun Anda</h2>
+      <p>Daftar untuk memulai</p>
+      <form action="#">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        
+        <button type="submit">Daftar</button>
+      </form>
+      <div class="form-link">
+        <p>Sudah punya akun? <a href="login.html">Login sekarang</a></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

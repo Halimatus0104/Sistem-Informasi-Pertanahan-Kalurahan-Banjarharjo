@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Administrasi - Kalurahan Banjarharjo</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #map {
+      width: 100%;
+      height: 500px;
+      border-radius: 10px;
+    }
+
+    .topnav {
+      background-color: #00a2ff;
+      padding: 10px 50px;
+      text-align: center;
+    }
+
+    .topnav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .topnav a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigasi -->
+  <div class="topnav">
+    <a href="index3.html">Beranda</a>
+    <a href="Sumber Data Peta.html">Sumber Data Peta</a>
+    <a href="Kontak.html">Kontak</a>
+    <a href="layanan.html">Layanan Peta</a>
+  </div>
+
+  <!-- Judul Halaman -->
+  <h1>Peta Administrasi Kalurahan Banjarharjo</h1>
+
+  <!-- Peta dengan Leaflet -->
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inisialisasi Peta
+    var map = L.map('map').setView([-7.7415, 110.2520], 13);
+
+    // Menambahkan layer peta dari OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Menambahkan marker pada peta
+    L.marker([-7.7415, 110.2520]).addTo(map)
+      .bindPopup('Kalurahan Banjarharjo')
+      .openPopup();
+  </script>
+</body>
+</html>

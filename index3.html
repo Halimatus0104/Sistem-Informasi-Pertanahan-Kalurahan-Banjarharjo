@@ -1,0 +1,645 @@
+<!DOCTYPE html> 
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Informasi Pertanahan Kalurahan Banjarharjo</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    /* Style untuk login page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e0e0e0;
+}
+
+.login-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+label {
+    font-size: 14px;
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button.login-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button.login-btn:hover {
+    background-color: #45a049;
+}
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+
+    }
+    
+    .detail-button {
+  margin-top: 10px;
+  align-self: center;
+  background-color: #ffb703;
+  border: none;
+  padding: 8px 20px;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-block;
+  buttom:15px;
+  left:15 px;
+}
+
+.detail-button:hover {
+  background-color: #f77f00;
+}
+.detail-btn {
+  background-color: #ffb703;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.detail-btn:hover {
+  background-color: #f77f00;
+}
+
+
+    /* ================= HEADER VIDEO ================= */
+    .video-header {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-header video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 120%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .video-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 2;
+    }
+
+    .video-header-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      text-align: center;
+      color: white;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .video-header-content img {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    .video-header-content h1 {
+      font-size: 30px;
+      font-weight: bold;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+      margin: 0;
+    }
+    .marquee-wrapper {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 10px 0;
+}
+
+.marquee-wrapper marquee {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+
+    /* ================= NAVIGASI BIRU ================= */
+    .topnav {
+      background-color: #00a2ff;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      margin: 0;
+    }
+
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+
+    .topnav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .topnav a:hover {
+      text-decoration: underline;
+    }
+    /* LI navbar & dropdown */
+    .topnav ul li {
+      position: relative;
+    }
+
+    .topnav ul li a {
+      display: block;
+    }
+
+    /* Kotak dropdown */
+    .topnav .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ffffff;
+      min-width: 230px;
+      padding: 10px 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    .topnav .dropdown-menu li {
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+
+    .topnav .dropdown-menu a {
+      color: #333333;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 6px 0;
+    }
+
+    .topnav .dropdown-menu a:hover {
+      text-decoration: underline;
+    }
+
+    /* Saat dropdown dibuka */
+    .topnav .dropdown.open .dropdown-menu {
+      display: block;
+    }
+
+    /* ================= LAYOUT UTAMA ================= */
+    .main-wrapper {
+      max-width: 1200px;
+      margin: 20px auto 40px auto;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start; /* sidebar tidak mengikuti tinggi konten utama */
+    }
+
+    .content-box {
+      flex: 3;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 25px 25px 30px 25px;
+    }
+
+    .content-box h2 {
+      margin: 0 0 25px 0;
+      text-align: center;
+      font-size: 22px;
+      color: #333333;
+    }
+
+    /* ================= KARTU BERITA (FULL LEBAR BACKGROUND) ================= */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 kolom, isi memenuhi kotak */
+      gap: 20px;
+    }
+
+    .card {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header {
+      padding: 8px 12px 0 12px;
+      font-size: 13px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .card-content {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-content h3 {
+      margin: 0 0 8px 0;
+      color: #0077b6;
+      font-size: 16px;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      color: #555;
+      flex: 1;
+    }
+
+    .card-content button {
+      margin-top: 10px;
+      align-self: flex-start;
+      background-color: #ffb703;
+      border: none;
+      padding: 8px 16px;
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .card-content button:hover {
+      background-color: #f77f00;
+    }
+
+    /* ================= SIDEBAR (DILEBARKAN) ================= */
+    .sidebar {
+      flex: 1.5;                 /* sedikit lebih lebar, mendekati tepi kanan */
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 15px;
+      height: auto;
+      align-self: flex-start;
+      min-width: 200px;          /* paksa lebar minimal sidebar */
+    }
+
+    .sidebar h3 {
+      margin-top: 0;
+      color: #0077b6;
+      font-size: 16px;
+    }
+
+    .sidebar input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    #map {
+      width: 100%;
+      height: 270px;              /* peta besar dan memenuhi sidebar */
+      border-radius: 10px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background-color: #000000;
+      color: #ffffff;
+      text-align: center;
+      padding: 15px 10px 18px 10px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    .social-icons a {
+      margin: 0 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .social-icons a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .main-wrapper {
+        flex-direction: column;
+        padding: 0 10px;
+        align-items: stretch;
+      }
+
+      .topnav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr; /* di HP satu kolom */
+      }
+    }
+    /* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block;
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER VIDEO -->
+  <div class="video-header">
+    <video autoplay muted loop playsinline>
+      <!-- GANTI NAMA FILE DI SINI JIKA PERLU -->
+      <source src="Video.mp4" type="video/mp4">
+      Browser Anda tidak mendukung berkas video.
+    </video>
+
+    <div class="video-header-content">
+      <img src="1.png" alt="Logo">
+      <h1>Sistem Informasi Pertanahan Kalurahan Banjarharjo</h1>
+    </div>
+  </div>
+<div class="marquee-wrapper">
+  <marquee behavior="scroll" direction="left" scrollamount="4">
+    Selamat Datang Di Website Sistem Informasi Pertanahan Kalurahan Banjarharjo, Kapanewon Kalibawang, Kabupaten Kulon Progo
+  </marquee>
+</div>
+
+    <!-- NAVIGASI BIRU -->
+  <div class="topnav">
+    <div class="brand">Kalurahan Banjarharjo</div>
+    <ul>
+      <li><a href="index3.html">Beranda</a></li>
+
+      <!-- PROFIL dengan dropdown -->
+      <li class="dropdown">
+        <a href="#" class="dropdown-toggle">Profil ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Profil SIP.html">Tentang SIP</a></li>
+          <li><a href="Sumber Data Peta.html">Sumber Data Peta</a></li>
+        </ul>
+      </li>
+      <li><a href="Kontak Kami.html" target="_blank">Kontak Kami</a></li> <!-- Tautan ke halaman kontak -->
+
+        <!-- Layanan Peta 2D dengan dropdown -->
+      <li class="dropdown">
+        <a href="#"Class="dropdown-toggle">Layanan Peta 2D ▾</a>
+      <ul class="dropdown-menu">
+          <li><a href="Peta Admin/index.html">Peta Administrasi</a></li>
+          <li><a href="Peta GUPT/indexpetaGUPT.html">Peta GUPT</a></li>
+          <li><a href="Peta Pertanian/index.html">Peta Produksi Pertanian</a></li>
+          <li><a href="Peta Pemanfaatan/index.html">Peta Pemanfaatan</a></li>
+        </ul>
+    </li>
+        <!-- Layanan Peta 3D dengan dropdown -->
+         <li class="dropdown">
+        <a href="#"Class="dropdown-toggle">Layanan Peta 3D ▾</a>
+         <ul class="dropdown-menu">
+          <li><a href="Peta 3D/index.html">Peta Pemanfaatan</a></li>
+          <li><a href="Peta 3D/Pertanian 3D/index.html">Peta Produksi Pertanian</a></li>
+          </ul>
+    </li
+      <li><a href="Login.html">Login</a></li>
+      
+    </ul>
+  </div>
+
+
+  </div>
+
+  <!-- LAYOUT UTAMA -->
+  <div class="main-wrapper">
+    <!-- KONTEN UTAMA -->
+   <section class="content-box">
+  <h2>Berita Terkini</h2>
+  <div class="cards">
+    <!-- Berita 1 -->
+    <div class="card">
+      <div class="card-header">Berita 1</div>
+      <img src="Peta Produksi Pertanian.jpg" alt="Peta Produksi Pertanian">
+      <div class="card-content">
+        <h3>Informasi Potensi Produksi Pertanian di Kalurahan Banjarharjo</h3>
+        <p>Peta Produksi Pertanian terbaru yang memuat informasi sebaran komoditas, potensi hasil panen, dan luas lahan di setiap padukuhan.</p>
+      </div>
+      <a href="berita1.html" class="detail-button">Detail</a>
+    </div>
+
+    <!-- Berita 2 -->
+    <div class="card">
+      <div class="card-header">Berita 2</div>
+      <img src="Pelatihan.png" alt="Pelatihan Digital Marketing">
+      <div class="card-content">
+        <h3>Pelatihan Digital Marketing</h3>
+        <p>Pelatihan bagi pelaku UMKM di wilayah Kalurahan Banjarharjo.</p>
+      </div>
+      <a href="berita2.html" class="detail-button">Detail</a>
+    </div>
+
+    <!-- Berita 3 -->
+    <div class="card">
+      <div class="card-header">Berita 3</div>
+      <img src="sosialisasi (2).png" alt="Sosialisasi Literasi Digital">
+      <div class="card-content">
+        <h3>Sosialisasi Literasi Digital</h3>
+        <p>Etika, budaya, dan keamanan digital untuk masyarakat Banjarharjo.</p>
+      </div>
+      <a href="berita3.html" class="detail-button">Detail</a>
+    </div>
+
+    <!-- Berita 4 -->
+    <div class="card">
+      <div class="card-header">Berita 4</div>
+      <img src="Peta Potensi Wilayah Padukuhan Duwet II.png" alt="Peta Potensi Padukuhan Duwet II">
+      <div class="card-content">
+        <h3>Peta Potensi Padukuhan Duwet II</h3>
+        <p>Keunggulan lokal industri slondok dan budidaya lele.</p>
+      </div>
+      <a href="berita4.html" class="detail-button">Detail</a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Cari...</h3>
+      <input type="text" placeholder="Masukkan kata kunci...">
+
+      <h3>Peta Wilayah Kalurahan</h3>
+      <div id="map"></div>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Alamat: Kalurahan Banjarharjo, Kapanewon Kalibawang, Kabupaten Kulon Progo, Provinsi DI Yogyakarta</p>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+      <a href="https://instagram.com" target="_blank">📷 Instagram</a>
+      <a href="https://youtube.com" target="_blank">▶️ YouTube</a>
+    </div>
+    </p>
+
+</header>
+</body>
+  </footer>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js">
+</script>
+<script>
+  // Inisialisasi peta
+  var map = L.map('map').setView([-7.7415, 110.2520], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {
+    attribution: '© OpenStreetMap contributors'
+  }
+  ).addTo(map);
+  L.marker([-7.7415, 110.2520]).addTo(map)
+    .bindPopup("Kalurahan Banjarharjo")
+    .openPopup();
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () 
+  {
+    var dropdown = document.querySelector('.topnav .dropdown');
+    var toggle   = dropdown.querySelector('.dropdown-toggle');
+    toggle.addEventListener('click', function (e)
+     {
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', function (e) 
+    {
+      if (!dropdown.contains(e.target)) 
+      {
+        dropdown.classList.remove('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
+</body>
+</html>
+

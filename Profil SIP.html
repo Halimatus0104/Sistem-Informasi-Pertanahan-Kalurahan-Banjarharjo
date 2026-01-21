@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil Sistem Informasi Pertanahan - Kalurahan Banjarharjo</title>
+
+  <style>
+    /* Gaya Umum Halaman */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('22.jpg') no-repeat center center fixed; /* Gambar latar belakang */
+      background-size: cover; /* Agar gambar memenuhi halaman */
+    }
+
+    /* Pengaturan posisi form login dan registrasi */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.5); /* Menambahkan transparansi untuk background */
+    }
+
+    .login-form, .register-form {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-size: 14px;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="password"], input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    button {
+      background-color: #0077b6;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #005f99;
+    }
+
+    .form-link {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .form-link a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    .form-link a:hover {
+      text-decoration: underline;
+    }
+    /* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+/* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none; /* Sembunyikan menu dropdown secara default */
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block; /* Tampilkan dropdown saat hover */
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block;
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+    /* ========== NAVBAR STYLING ========== */
+    .topnav {
+      background-color: #00a2ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+    }
+
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+
+    .topnav ul li {
+      position: relative;
+    }
+
+    .topnav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 6px 10px;
+    }
+
+    .topnav a:hover {
+      text-decoration: underline;
+    }
+
+    .topnav ul li .dropdown {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background-color: #00a2ff;
+      padding: 10px;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .topnav ul li:hover .dropdown {
+      display: block;
+    }
+
+    .topnav ul li .dropdown a {
+      display: block;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+
+    .topnav ul li a.active {
+      background-color: #0077b6;
+      border-radius: 4px;
+    }
+
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+
+/* Styling untuk dropdown menu */
+.topnav ul li {
+  position: relative; /* Agar menu dropdown bisa ditampilkan */
+}
+
+.topnav ul li .dropdown-menu {
+  display: none; /* Sembunyikan menu dropdown secara default */
+  position: absolute;
+  background-color: #00a2ff;  /* Warna latar belakang yang sama dengan menu Layanan Peta 2D */
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px; /* Ukuran lebar kotak dropdown */
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block; /* Tampilkan dropdown saat hover */
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: white;  /* Warna teks di dalam dropdown */
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #0077b6;  /* Warna hover yang sama dengan menu utama */
+}
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e0e0e0;
+    }
+
+    /* NAVBAR BIRU */
+    .topnav {
+      background-color: #00a2ff;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      margin: 0;
+    }
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+    .topnav ul li { position: relative; }
+    .topnav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      display: block;
+    }
+    .topnav a:hover { text-decoration: underline; }
+
+    /* DROPDOWN */
+    .topnav .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ffffff;
+      min-width: 260px;
+      padding: 10px 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+    .topnav .dropdown-menu li {
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+    .topnav .dropdown-menu a {
+      color: #333333;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 6px 0;
+      text-decoration: none;
+    }
+    .topnav .dropdown-menu a:hover { text-decoration: underline; }
+    .topnav .dropdown.open .dropdown-menu { display: block; }
+
+    /* HEADER HALAMAN DI BAWAH NAVBAR */
+    .page-header {
+      background: #f4f7fb;
+      border-bottom: 1px solid #d0dde8;
+      padding: 14px 0 18px 0;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .page-header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .breadcrumb a {
+      color: #0077b6;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111827;
+      margin: 0;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+
+    /* KARTU HIGHLIGHT DI ATAS ISI */
+    .highlight-card {
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-left: 5px solid #0077b6;
+      margin-bottom: 24px;
+    }
+
+    .highlight-card h2 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: #0f172a;
+    }
+
+    .highlight-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    /* KONTEN UTAMA */
+    .content-wrapper {
+      max-width: 1000px;
+      margin: 24px auto 30px auto;
+      padding: 0 15px;
+    }
+
+    .content-box {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 24px 26px 30px 26px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .content-box h2 {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #005f99;
+    }
+
+    .content-box p,
+    .content-box ul {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #374151;
+    }
+
+    .content-box ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+  <div class="topnav">
+    <div class="brand">Kalurahan Banjarharjo</div>
+    <ul>
+      <li><a href="index3.html">Beranda</a></li>
+      <!-- Profil -->
+    <li>
+        <a href="#"Class="active"Profil.html>Profil ▾</a>
+    <ul class="dropdown">
+        <a href="Profil SIP.html">Tentang SIP</a>
+        <a href="Sumber Data Peta.html">Sumber Data Peta</a>
+       </ul>
+  </li>
+      <li><a href="Kontak Kami.html">Kontak Kami</a></li>
+
+      <!-- Layanan Peta 2D -->
+    <li>
+      <a href="#"class="Layanan Peta 2D.html">Layanan Peta 2D ▾</a>
+      <div class="dropdown">
+          <a href="Peta Admin/index.html">Peta Administrasi</a>
+          <a href="Peta GUPT/indexpetaGUPT.html">Peta GUPT</a>
+          <a href="Peta Pertanian/index.html">Peta Produksi Pertanian</a>
+          <a href="Peta Pemanfaatan/index.html">Peta Pemanfaatan</a> 
+        </div>
+    <!-- Layanan Peta 3D -->
+     <li>
+         <a href="#"Class="Layanan Peta 3D.html">Layanan Peta 3D ▾</a>
+      <div class="dropdown">
+         <a href="Peta 3D/index.html">Peta Pemanfaatan</a>
+         <a href="Peta 3D/Pertanian 3D/index.html">Peta Produksi Pertanian</a></li>
+
+       <!-- Login-->
+          <li><a href="Login.html">Login</a></li>
+         <li>
+        </div>
+
+<!-- HEADER HALAMAN -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">  
+    </div>
+    <h1 class="page-title">Profil Sistem Informasi Pertanahan Kalurahan Banjarharjo</h1>
+     
+    </p>
+  </div>
+</div>
+
+<!-- KONTEN -->
+<div class="content-wrapper">
+
+  <!-- KARTU TETANG SIP -->
+  <div class="highlight-card">
+    <h2>Tentang SIP</h2>
+    <p>
+      SIP Banjarharjo adalah aplikasi web yang mengintegrasikan data pertanahan,
+      produksi pertanian, dan potensi wilayah Kalurahan Banjarharjo dalam satu
+      tampilan digital. Sistem ini mendukung pelayanan administrasi, perencanaan
+      pembangunan, dan transparansi informasi lahan.
+    </p>
+  </div>
+
+ <!-- KONTEN -->
+<div class="content-wrapper">
+  <div class="content-box">
+    <h2>Sistem Informasi Pertanahan Kalurahan Banjarharjo</h2>
+    <p>
+      Sistem Informasi Pertanahan Kalurahan Banjarharjo (SIP Banjarharjo) adalah
+      aplikasi berbasis web yang digunakan untuk mengelola, menyimpan, dan
+      menyajikan data pertanahan di wilayah Kalurahan Banjarharjo secara digital.
+      Sistem ini membantu pemerintah kalurahan dalam menyediakan informasi lahan
+      yang cepat, tepat, dan mudah diakses.
+    </p>
+
+    <h2>Latar Belakang</h2>
+    <p>
+      Sebelum adanya sistem ini, data pertanahan masih tersebar dalam bentuk
+      dokumen manual dan peta cetak. Hal tersebut menyulitkan proses pencarian
+      informasi, pembaruan data, maupun penyajian data kepada masyarakat.
+      Melalui SIP Banjarharjo, seluruh informasi pertanahan dihimpun ke dalam
+      satu sistem yang terintegrasi.
+    </p>
+
+    <h2>Tujuan</h2>
+    <p>
+      Untuk mengelola data pertanahan secara digital meliputi:
+<ul>
+  <li>Menyediakan basis data pertanahan yang terpusat di tingkat kalurahan untuk meningkatkan efisiensi pengelolaan informasi lahan.</li>
+  <li>Memudahkan pelayanan administrasi pertanahan kepada masyarakat dan instansi terkait dengan sistem yang terintegrasi.</li>
+  <li>Mendukung perencanaan pembangunan berbasis data spasial yang lebih akurat dan transparan.</li>
+  <li>Meningkatkan transparansi dan akuntabilitas dalam pengelolaan data pertanahan di kalurahan.</li>
+</ul>
+
+
+    <h2>Visi dan Misi</h2>
+    <p><strong>Visi:</strong> Menjadi sistem informasi pertanahan yang terpercaya dan terintegrasi untuk mendukung perencanaan pembangunan yang berbasis data spasial di Kalurahan Banjarharjo.</p>
+    <p><strong>Misi:</strong> 
+      <ul>
+        <li>Menyediakan informasi lahan yang akurat dan up-to-date kepada masyarakat dan pemerintah.</li>
+        <li>Memfasilitasi perencanaan pembangunan berbasis data yang jelas dan transparan.</li>
+        <li>Meningkatkan efisiensi pengelolaan data pertanahan dalam pemerintahan Kalurahan Banjarharjo.</li>
+      </ul>
+    </p>
+
+    <h2>Keunggulan SIP</h2>
+    <ul>
+      <li>Menyediakan akses informasi pertanahan secara cepat dan tepat.</li>
+      <li>Memudahkan proses administrasi pertanahan dengan sistem yang terintegrasi.</li>
+      <li>Meningkatkan transparansi dan akuntabilitas dalam pengelolaan data pertanahan.</li>
+      <li>Dapat digunakan oleh berbagai pihak, dari Pemerintah Kalurahan, Mahasiswa, Pengembang Teknologi dan Sistem Informasi  hingga Masyarakat umum.</li>
+    </ul>
+
+    <h2>Fungsi Utama Sistem</h2>
+    <ul>
+      <li>Menampilkan peta digital wilayah dan informasi tematik pertanahan.</li>
+      <li>Menyimpan data atribut tiap bidang atau satuan wilayah analisis.</li>
+      <li>Menyajikan informasi potensi pertanian.</li>
+      <li>Menjadi arsip digital pemanfaatan lahan dari waktu ke waktu.</li>
+    </ul>
+
+    <h2>Pengelola dan Pengguna</h2>
+    <p>
+      SIP Banjarharjo dikelola oleh Pemerintah Kalurahan Banjarharjo melalui
+      operator yang ditunjuk. Pengguna utama sistem ini adalah:
+    </p>
+    <ul>
+      <li>Pemerintah kalurahan dalam penyusunan data dan laporan.</li>
+      <li>Lembaga desa dalam perencanaan program dan kegiatan.</li>
+      <li>Pengembang Teknologi dan Sistem Informasi untuk membantu mengelola berita, pemeliharaan data, dan konfigurasi sistem.</li>
+      <li>Mahasiswa yang membutuhkan informasi mengenai SIP.</li>
+      <li>Masyarakat yang membutuhkan informasi dasar mengenai pertanahan.</li>
+    </ul>
+
+    <h2>Manfaat Bagi Kalurahan</h2>
+    <p>
+      Dengan adanya SIP Banjarharjo, pengelolaan pertanahan diharapkan menjadi
+      lebih efektif, efisien, dan akuntabel. Data yang tersaji dapat digunakan
+      sebagai dasar pengambilan keputusan, penyusunan kebijakan, serta bahan
+      koordinasi dengan pemerintah di tingkat kecamatan maupun kabupaten.
+    </p>
+  </div>
+</div>
+
+<!-- JS DROPDOWN -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var dropdown = document.querySelector('.topnav .dropdown');
+    var toggle   = dropdown.querySelector('.dropdown-toggle');
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

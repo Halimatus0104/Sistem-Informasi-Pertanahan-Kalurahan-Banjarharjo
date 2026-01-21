@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumber Data Peta - Kalurahan Banjarharjo</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e0e0e0;
+    }
+
+    .topnav {
+      background-color: #00a2ff;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      margin: 0;
+    }
+    .topnav .brand { font-weight: bold; font-size: 18px; }
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+    .topnav ul li { position: relative; }
+    .topnav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      display: block;
+    }
+    .topnav a:hover { text-decoration: underline; }
+
+    .topnav .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ffffff;
+      min-width: 260px;
+      padding: 10px 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+    .topnav .dropdown-menu li {
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+    .topnav .dropdown-menu a {
+      color: #333333;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 6px 0;
+      text-decoration: none;
+    }
+    .topnav .dropdown-menu a:hover { text-decoration: underline; }
+    .topnav .dropdown.open .dropdown-menu { display: block; }
+
+    .content-wrapper {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+    .content-box {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 25px 25px 30px 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .content-box h1 {
+      margin-top: 0;
+      font-size: 26px;
+      color: #333;
+    }
+    .content-box p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #444;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: #f0f0f0;
+    }
+     /* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+/* Dropdown menu default tidak terlihat */
+.topnav .dropdown-menu {
+  display: none; /* Sembunyikan menu dropdown secara default */
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px;
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block; /* Tampilkan dropdown saat hover */
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block;
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: #333;
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #f0f0f0;
+}
+
+    /* ========== NAVBAR STYLING ========== */
+    .topnav {
+      background-color: #00a2ff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+    }
+
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+
+    .topnav ul li {
+      position: relative;
+    }
+
+    .topnav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 6px 10px;
+    }
+
+    .topnav a:hover {
+      text-decoration: underline;
+    }
+
+    .topnav ul li .dropdown {
+      display: none;
+      position: absolute;
+      top: 30px;
+      left: 0;
+      background-color: #00a2ff;
+      padding: 10px;
+      border-radius: 4px;
+      z-index: 10;
+    }
+
+    .topnav ul li:hover .dropdown {
+      display: block;
+    }
+
+    .topnav ul li .dropdown a {
+      display: block;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+
+    .topnav ul li a.active {
+      background-color: #0077b6;
+      border-radius: 4px;
+    }
+
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+    /* ========== BREADCRUMB ========== */
+    .breadcrumb {
+      font-size: 14px;
+      color: #555;
+      margin: 15px 50px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .breadcrumb a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: #555;
+    }
+
+/* Styling untuk dropdown menu */
+.topnav ul li {
+  position: relative; /* Agar menu dropdown bisa ditampilkan */
+}
+
+.topnav ul li .dropdown-menu {
+  display: none; /* Sembunyikan menu dropdown secara default */
+  position: absolute;
+  background-color: #00a2ff;  /* Warna latar belakang yang sama dengan menu Layanan Peta 2D */
+  padding: 10px 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  min-width: 180px; /* Ukuran lebar kotak dropdown */
+  z-index: 999;
+}
+
+/* Tampilkan dropdown saat hover pada item menu */
+.topnav li:hover .dropdown-menu {
+  display: block; /* Tampilkan dropdown saat hover */
+}
+
+/* Menata link di submenu */
+.topnav .dropdown-menu li a {
+  color: white;  /* Warna teks di dalam dropdown */
+  padding: 8px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.topnav .dropdown-menu li a:hover {
+  background-color: #0077b6;  /* Warna hover yang sama dengan menu utama */
+}
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e0e0e0;
+    }
+
+    /* NAVBAR BIRU */
+    .topnav {
+      background-color: #00a2ff;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      margin: 0;
+    }
+    .topnav .brand {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .topnav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+    .topnav ul li { position: relative; }
+    .topnav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      display: block;
+    }
+    .topnav a:hover { text-decoration: underline; }
+
+    /* DROPDOWN */
+    .topnav .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ffffff;
+      min-width: 260px;
+      padding: 10px 0;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+    .topnav .dropdown-menu li {
+      padding: 0 16px;
+      white-space: nowrap;
+    }
+    .topnav .dropdown-menu a {
+      color: #333333;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 6px 0;
+      text-decoration: none;
+    }
+    .topnav .dropdown-menu a:hover { text-decoration: underline; }
+    .topnav .dropdown.open .dropdown-menu { display: block; }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+  <div class="topnav">
+    <div class="brand">Kalurahan Banjarharjo</div>
+    <ul>
+      <li><a href="index3.html">Beranda</a></li>
+      <!-- Profil -->
+    <li>
+      <a href="#"Class="active"Profil.html>Profil ▾</a>
+    <ul class="dropdown">
+        <a href="Profil SIP.html">Tentang SIP</a>
+        <a href="Sumber Data Peta.html">Sumber Data Peta</a>
+       </ul>
+  </li>
+      <li><a href="Kontak Kami.html">Kontak Kami</a></li>
+
+      <!-- Layanan Peta 2D -->
+    <li>
+      <a href="#"class="Layanan Peta 2D.html">Layanan Peta 2D ▾</a>
+      <div class="dropdown">
+          <a href="Peta Admin/index.html">Peta Administrasi</a>
+          <a href="Peta GUPT/indexpetaGUPT.html">Peta GUPT</a>
+          <a href="Peta Pertanian/index.html">Peta Produksi Pertanian</a>
+          <a href="Peta Pemanfaatan/index.html">Peta Pemanfaatan</a> 
+        </div>
+    <!-- Layanan Peta 3D -->
+     <li>
+         <a href="#"Class="Layanan Peta 3D.html">Layanan Peta 3D ▾</a>
+      <div class="dropdown">
+         <a href="Peta 3D/index.html">Peta Pemanfaatan</a>
+         <a href="Peta 3D/Pertanian 3D/index.html">Peta Produksi Pertanian</a></li>
+
+       <!-- Login-->
+          <li><a href="Login.html">Login</a></li>
+         <li>
+        </div>
+
+
+<div class="content-wrapper">
+  <div class="content-box">
+    <h1>Sumber Data Peta Sistem Informasi Pertanahan</h1>
+    <p>
+      Sistem Informasi Pertanahan Kalurahan Banjarharjo disusun berdasarkan
+      beberapa peta tematik yang telah dibuat sebelumnya. Peta-peta tersebut
+      kemudian diolah kembali sehingga dapat disajikan dalam bentuk informasi
+      digital pada SIP Banjarharjo.
+    </p>
+
+    <p>
+      Berikut adalah peta utama yang menjadi sumber data dalam sistem:
+    </p>
+
+    <table>
+      <tr>
+        <th>No.</th>
+        <th>Nama Peta</th>
+        <th>Deskripsi Singkat</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>Peta Produksi Pertanian Banjarharjo</td>
+        <td>
+          Memuat informasi sebaran komoditas pertanian, luas lahan, dan
+          tingkat produksi di wilayah Kalurahan Banjarharjo.
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Peta Gambaran Umum Penguasaan Tanah</td>
+        <td>
+          Menggambarkan pola penguasaan dan pemanfaatan tanah oleh masyarakat,
+          fasilitas umum, serta penggunaan ruang lainnya.
+        </td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Peta Administrasi Banjarharjo</td>
+        <td>
+          Menunjukkan batas wilayah kalurahan, pembagian padukuhan, dan
+          batas administrasi lainnya sebagai dasar pemetaan.
+        </td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Peta Pemanfaatan Tanah</td>
+        <td>
+          Menampilkan memberikan gambaran yang lebih lengkap mengenai fungsi dan potensi lahan.
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin-top:20px;">
+      Peta-peta tersebut dapat dikembangkan lebih lanjut dan diperbarui secara
+      berkala sesuai dengan kondisi terbaru di lapangan. Pembaruan data sangat
+      penting agar informasi yang disajikan dalam SIP tetap relevan dan dapat
+      dijadikan rujukan dalam pengambilan keputusan.
+    </p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var dropdown = document.querySelector('.topnav .dropdown');
+    var toggle   = dropdown.querySelector('.dropdown-toggle');
+
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      dropdown.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
